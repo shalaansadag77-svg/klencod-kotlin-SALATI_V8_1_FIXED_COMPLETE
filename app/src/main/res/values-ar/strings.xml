@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">صلاتي</string>
+    <string name="widget_name">صلاتي — مواقيت الصلاة</string>
+    <string name="widget_description">يعرض الصلاة القادمة والعداد التنازلي ومواقيت الصلوات اليومية</string>
+</resources>

@@ -1,0 +1,7 @@
+<resources>
+    <color name="deep_blue_primary">#073D28</color>
+    <color name="emerald_secondary">#0E6B47</color>
+    <color name="surface_light_gray">#F3F7F4</color>
+    <color name="soft_red_accent">#D6454D</color>
+    <color name="ic_launcher_background">#073D28</color>
+</resources>

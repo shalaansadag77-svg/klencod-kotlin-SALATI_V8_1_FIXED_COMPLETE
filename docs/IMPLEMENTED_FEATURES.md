@@ -1,0 +1,24 @@
+# SALATI V8 (`8.0.0`) — Implemented Features
+
+- **Native HTML-Prototype Visual Identity (Zero WebView, Zero Gold)**: Full Islamic Emerald & Mint palette (`#0B3B2A`, `#0F5B42`, `#147A56`, `#BFE8D2`, `#E8F5EE`, `#EEF6F0`), elevated 3D depth cards, and floating rounded-22dp pill bottom navigation (`SalatiFloatingBottomBar`).
+- **First-Launch Onboarding & Real Permissions (`OnboardingFlowScreen.kt`)**: Welcome screen, 3-step feature tour, and real Android runtime permission requests (`ACCESS_FINE_LOCATION`, `POST_NOTIFICATIONS`) with immediate GPS city detection.
+- **Printed Madani Mushaf Default (`QuranScreen.kt` + `V8MushafAndContent.kt`)**:
+  - Defaults to Printed Madani Mushaf continuous page view (`quranMushafContinuousMode = true`).
+  - Warm ivory paper (`#FFFDF4`), double emerald ornamental frame (`#0F5B42` + `#C9E3D2`), Surah header (`۞ سُورَةُ ... ۞`), continuous justified Uthmani text with Arabic-Indic verse markers (`۝١`, `۝٢`), and page/Juz footer (`صفحة X من 604`).
+  - Complete 604-page / 114-Surah / 30-Juz index, jump-to-page (`1..604`), page bookmarks, font-size control, recitation audio player, and Tafsir sheet.
+  - 13 verified Surahs bundled offline; remaining Surahs fetch verified Uthmani text on demand and cache locally in Room.
+- **Home Dashboard & Dedicated Prayer Times (`HomeScreen.kt`, `PrayerTimesScreen.kt`)**: Astronomical prayer-time engine, live next-prayer countdown, Daily Ayah, Daily Verified Hadith card, Hajj & Umrah Hub shortcut, Calculation Method & Asr Juristic Method controls, and per-prayer Adhan alert toggles.
+- **User-Selected Adhan Video (`AdhanVideoScreen.kt`)**: `"اختيار فيديو المؤذن"` Android file picker with persistent URI permission, bounded 40–50% viewport player, preview/replace/delete controls, and clean emerald fallback.
+- **Real-Sensor Qibla Compass (`QiblaScreen.kt`)**: Real `TYPE_ROTATION_VECTOR` / accelerometer+magnetometer compass with spherical-trigonometry Kaaba bearing and distance — zero simulation.
+- **Adhkar, 3D Tasbih & 18-Item Varied Dhikr Notifications (`AdhkarScreen.kt`, `DhikrReminderReceiver.kt`)**: Morning/Evening/After-Prayer/Sleep Adhkar, tactile Tasbih counter with Room history, and varied Dhikr notifications titled `"اذكر الله"` (never the app name).
+- **Hajj & Umrah Hub + 7 Advanced Islamic Features**:
+  - Dedicated `HajjUmrahHubScreen.kt` with verified Umrah, Hajj, and Ihram guides.
+  - `رفيق الطواف والسعي الذكي` (`TawafCompanionScreen.kt`)
+  - `الحج والعمرة الافتراضية` (`VirtualHajjScreen.kt`)
+  - `ختمة على مزاجك` (`MoodKhatmahScreen.kt`)
+  - `مصحف المشاعر` (`EmotionMushafScreen.kt`)
+  - `دعائي على الخريطة` (`DuaMapScreen.kt`)
+  - `صديقي الحافظ` (`SmartHifzScreen.kt`)
+  - `يومك مثل يوم النبي ﷺ` (`PropheticDayScreen.kt`)
+- **Daily Hadith & Dua Encyclopedia (`DuaEncyclopediaScreen.kt`)**: Verified categorized Duas and Daily Hadiths with copy and Android share actions.
+- **Supporting Islamic Utilities**: Hijri Calendar, Ramadan Mode & Fasting Log, 99 Names of Allah, Islamic Quiz, Charity Tracker, Worship Report, JSON Backup Export/Import, and preserved independent local SALATI AI (`SalatiAiScreen.kt`).
