@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.salatipro.core.audio.AdhanForegroundService
 import com.salatipro.core.util.DateTimeUtils
+import com.salatipro.domain.model.AlertMode
 import com.salatipro.domain.model.CalculationMethod
 import com.salatipro.domain.model.PrayerType
 import com.salatipro.presentation.MainViewModel
@@ -98,7 +99,7 @@ fun PrayerTimesScreen(
                         Text("الصلاة القادمة", color = Color(0xFFDFF2E6), style = MaterialTheme.typography.labelLarge)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            "${nextPrayer?.prayer?.arabicName ?: "—"} • ${nextPrayer?.let { DateTimeUtils.formatTime(it.time) } ?: "--:--"}",
+                            "${nextPrayer?.prayerType?.arabicName ?: "—"} • ${nextPrayer?.let { DateTimeUtils.formatTime(it.targetTime) } ?: "--:--"}",
                             color = Color.White,
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Black
@@ -126,7 +127,7 @@ fun PrayerTimesScreen(
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     rows.forEach { (prayer, zdt) ->
-                        val isActive = nextPrayer?.prayer == prayer
+                        val isActive = nextPrayer?.prayerType == prayer
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -170,7 +171,7 @@ fun PrayerTimesScreen(
                 Text("إعدادات الأذان", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.height(6.dp))
                 SalatiCard {
-                    val alertsEnabled = settings.prayerAlerts.values.any { it.enabled }
+                    val alertsEnabled = settings.prayerAlerts.values.any { it.mode != AlertMode.OFF }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -181,7 +182,7 @@ fun PrayerTimesScreen(
                             checked = alertsEnabled,
                             onCheckedChange = { enable ->
                                 viewModel.updateSettings { s ->
-                                    s.copy(prayerAlerts = s.prayerAlerts.mapValues { (_, cfg) -> cfg.copy(enabled = enable) })
+                                    s.copy(prayerAlerts = s.prayerAlerts.mapValues { (_, cfg) -> cfg.copy(mode = if (enable) AlertMode.FULL_ADHAN else AlertMode.OFF) })
                                 }
                             }
                         )
@@ -199,7 +200,7 @@ fun PrayerTimesScreen(
                         )
                     }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
-                    val preReminderOn = settings.prayerAlerts.values.any { it.preReminderMinutes >= 10 }
+                    val preReminderOn = settings.prayerAlerts.values.any { it.preAdhanEnabled && it.preAdhanMinutes >= 10 }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -211,7 +212,7 @@ fun PrayerTimesScreen(
                             onCheckedChange = { enable ->
                                 viewModel.updateSettings { s ->
                                     s.copy(prayerAlerts = s.prayerAlerts.mapValues { (_, cfg) ->
-                                        cfg.copy(preReminderMinutes = if (enable) 10 else 0)
+                                        cfg.copy(preAdhanEnabled = enable, preAdhanMinutes = if (enable) 10 else 0)
                                     })
                                 }
                             }
@@ -273,8 +274,8 @@ fun PrayerTimesScreen(
                     modifier = Modifier.fillMaxWidth(),
                     onClick = {
                         val intent = Intent(context, AdhanActivity::class.java).apply {
-                            putExtra(AdhanForegroundService.EXTRA_PRAYER_NAME, nextPrayer?.prayer?.arabicName ?: "العصر")
-                            putExtra(AdhanForegroundService.EXTRA_PRAYER_TIME, nextPrayer?.let { DateTimeUtils.formatTime(it.time) } ?: "")
+                            putExtra(AdhanForegroundService.EXTRA_PRAYER_NAME, nextPrayer?.prayerType?.arabicName ?: "العصر")
+                            putExtra(AdhanForegroundService.EXTRA_PRAYER_TIME, nextPrayer?.let { DateTimeUtils.formatTime(it.targetTime) } ?: "")
                             putExtra(AdhanForegroundService.EXTRA_CITY_NAME, settings.selectedCity.arabicName)
                         }
                         context.startActivity(intent)

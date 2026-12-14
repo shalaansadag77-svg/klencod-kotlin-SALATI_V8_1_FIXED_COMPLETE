@@ -213,8 +213,8 @@ fun MadaniMushafPageReader(
         Surface(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(18.dp),
-            color = MushafPaper,
-            border = BorderStroke(2.dp, EmeraldPrimary),
+            color = QuranPaperLight,
+            border = BorderStroke(2.dp, IslamicGreenPrimary),
             shadowElevation = 4.dp
         ) {
             Surface(
@@ -222,8 +222,8 @@ fun MadaniMushafPageReader(
                     .fillMaxWidth()
                     .padding(6.dp),
                 shape = RoundedCornerShape(13.dp),
-                color = MushafPaper,
-                border = BorderStroke(1.dp, MushafInnerFrame)
+                color = QuranPaperLight,
+                border = BorderStroke(1.dp, QuranPaperLightFrame)
             ) {
                 Column(
                     modifier = Modifier
@@ -241,24 +241,24 @@ fun MadaniMushafPageReader(
                             text = "الجزء ${MadaniMushafIndex.toArabicDigits(activeJuz)}",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = EmeraldPrimary
+                            color = IslamicGreenPrimary
                         )
                         pageData?.let { data ->
                             StatusPill(
                                 text = data.source.arabicBadge,
-                                containerColor = EmeraldPale,
-                                contentColor = EmeraldDeep
+                                containerColor = IslamicGreenTint,
+                                contentColor = IslamicGreenDeep
                             )
                         }
                         Text(
                             text = "سورة $activeSurahName",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
-                            color = EmeraldPrimary
+                            color = IslamicGreenPrimary
                         )
                     }
 
-                    HorizontalDivider(color = MushafInnerFrame, thickness = 1.dp)
+                    HorizontalDivider(color = QuranPaperLightFrame, thickness = 1.dp)
 
                     when {
                         isLoading -> {
@@ -269,11 +269,11 @@ fun MadaniMushafPageReader(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                                    CircularProgressIndicator(color = EmeraldPrimary)
+                                    CircularProgressIndicator(color = IslamicGreenPrimary)
                                     Text(
                                         "جاري تحميل صفحة ${MadaniMushafIndex.toArabicDigits(currentPage)} من المصحف المدني الموثّق...",
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = InkMuted
+                                        color = LightOnSurfaceVariant
                                     )
                                 }
                             }
@@ -292,8 +292,8 @@ fun MadaniMushafPageReader(
                                         Surface(
                                             modifier = Modifier.fillMaxWidth(),
                                             shape = RoundedCornerShape(10.dp),
-                                            color = EmeraldPale,
-                                            border = BorderStroke(1.dp, EmeraldMint)
+                                            color = IslamicGreenTint,
+                                            border = BorderStroke(1.dp, IslamicGreenMint)
                                         ) {
                                             Text(
                                                 text = "۞ سُورَةُ ${seg.surahArabicName} ۞",
@@ -302,7 +302,7 @@ fun MadaniMushafPageReader(
                                                     .padding(vertical = 7.dp),
                                                 textAlign = TextAlign.Center,
                                                 fontWeight = FontWeight.ExtraBold,
-                                                color = EmeraldDeep,
+                                                color = IslamicGreenDeep,
                                                 fontSize = 18.sp
                                             )
                                         }
@@ -313,7 +313,7 @@ fun MadaniMushafPageReader(
                                                 textAlign = TextAlign.Center,
                                                 fontSize = (fontSizeSp - 2f).sp,
                                                 fontWeight = FontWeight.SemiBold,
-                                                color = EmeraldPrimary
+                                                color = IslamicGreenPrimary
                                             )
                                         }
                                     }
@@ -326,7 +326,7 @@ fun MadaniMushafPageReader(
                                                 append(" ")
                                                 withStyle(
                                                     SpanStyle(
-                                                        color = EmeraldPrimary,
+                                                        color = IslamicGreenPrimary,
                                                         fontWeight = FontWeight.Bold
                                                     )
                                                 ) {
@@ -340,7 +340,7 @@ fun MadaniMushafPageReader(
                                     Text(
                                         text = continuousPageText,
                                         modifier = Modifier.fillMaxWidth(),
-                                        color = InkDark,
+                                        color = LightOnSurface,
                                         fontSize = fontSizeSp.sp,
                                         lineHeight = (fontSizeSp * 1.9f).sp,
                                         textAlign = TextAlign.Justify
@@ -359,18 +359,18 @@ fun MadaniMushafPageReader(
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Icon(Icons.Rounded.CloudOff, contentDescription = null, tint = EmeraldPrimary, modifier = Modifier.size(40.dp))
+                                Icon(Icons.Rounded.CloudOff, contentDescription = null, tint = IslamicGreenPrimary, modifier = Modifier.size(40.dp))
                                 Text(
                                     text = "الصفحة ${MadaniMushafIndex.toArabicDigits(currentPage)} غير محفوظة محلياً بعد",
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = InkDark,
+                                    color = LightOnSurface,
                                     textAlign = TextAlign.Center
                                 )
                                 Text(
                                     text = errorMessage ?: "اتصل بالإنترنت لتنزيل النص العثماني الموثّق لهذه الصفحة وحفظه تلقائياً للقراءة بلا إنترنت.",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = InkMuted,
+                                    color = LightOnSurfaceVariant,
                                     textAlign = TextAlign.Center
                                 )
                                 Button(onClick = { reloadNonce++ }) {
@@ -381,7 +381,7 @@ fun MadaniMushafPageReader(
                                 Text(
                                     text = "الصفحات المتاحة حالياً بلا إنترنت (${cachedPages.size} صفحة):",
                                     style = MaterialTheme.typography.labelMedium,
-                                    color = EmeraldDeep,
+                                    color = IslamicGreenDeep,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -396,7 +396,7 @@ fun MadaniMushafPageReader(
                         }
                     }
 
-                    HorizontalDivider(color = MushafInnerFrame, thickness = 1.dp)
+                    HorizontalDivider(color = QuranPaperLightFrame, thickness = 1.dp)
 
                     // Page Number Footer
                     Row(
@@ -414,15 +414,15 @@ fun MadaniMushafPageReader(
                         Surface(
                             onClick = { showJumpDialog = true },
                             shape = RoundedCornerShape(50),
-                            color = EmeraldPale,
-                            border = BorderStroke(1.dp, EmeraldMint)
+                            color = IslamicGreenTint,
+                            border = BorderStroke(1.dp, IslamicGreenMint)
                         ) {
                             Text(
                                 text = "صفحة ${MadaniMushafIndex.toArabicDigits(currentPage)} من ٦٠٤",
                                 modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = EmeraldDeep
+                                color = IslamicGreenDeep
                             )
                         }
                         TextButton(
